@@ -1,25 +1,27 @@
+// Nome: Jhade Adriana Condori Barragan | Prontuário: SP3198294
+// Link do vídeo explicativo:https://youtu.be/8p0aWxgH6Ek?si=wXJcymtRpy34VOTZ
 import Paciente from "./Paciente.js";
 import PacienteConvenio from "./PacienteConvenio.js";
 import PacienteParticular from "./PacienteParticular.js";
-
-/*
-Vídeo de apresentação:
-INSERIR O LINK DO YOUTUBE DEPOIS DA GRAVAÇÃO.
-*/
 
 // Dados da aluna
 const NOME_ALUNO = "Jhade";
 const PRONTUARIO = "SP3198294";
 
 // Cálculo da chave de personalização
-const numerosProntuario = PRONTUARIO.replace(/\D/g, "");
+const numerosProntuario = Array.from(
+    PRONTUARIO.replace(/\D/g, ""),
+    Number
+);
 
 let somaNumeros = 0;
 
+// Laço de repetição para somar os números do prontuário
 for (let i = 0; i < numerosProntuario.length; i++) {
-    somaNumeros += Number(numerosProntuario[i]);
+    somaNumeros += numerosProntuario[i];
 }
 
+// Calcula a chave verificadora
 const chavePersonalizacao = somaNumeros % 9;
 
 // Exibição dos dados da aluna
